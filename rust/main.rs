@@ -1230,15 +1230,7 @@ async fn sub_handler(State(state): State<HttpState>) -> Response {
 }
 
 async fn start_http_server(config: AppConfig, data: Arc<RwLock<AppData>>) -> Result<()> {
-    let current_dir = env::current_dir()?;
-    let root_html_path = {
-        let direct = current_dir.join("index.html");
-        if direct.exists() {
-            direct
-        } else {
-            current_dir.join("rust").join("index.html")
-        }
-    };
+    let root_html_path = env::current_dir()?.join("index.html");
     let state = HttpState { data, root_html_path };
     let app = Router::new()
         .route("/", get(root_handler))

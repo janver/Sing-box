@@ -32,7 +32,7 @@ cargo build --release
 编译产物默认在：
 
 ```bash
-rust/target/release/sing-box-rust
+rust/target/release/sbx
 ```
 
 ## 配置环境变量
@@ -68,7 +68,7 @@ cargo run --release
 或者直接运行编译后的二进制：
 
 ```bash
-./target/release/sing-box-rust
+./target/release/sbx
 ```
 
 ## 运行结果
